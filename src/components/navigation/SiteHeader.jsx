@@ -29,34 +29,34 @@ export function SiteHeader() {
   return (
     <header className="bg-card text-foreground border-b border-border sticky top-0 z-40 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-4">
+        <div className="flex items-center justify-between min-h-20 py-2 gap-3">
           {/* Brand Logo */}
           <Link
             to="/"
-            className={`flex items-center gap-3 shrink-0 rounded-lg px-2.5 py-1.5 transition-opacity hover:opacity-90 ${
+            className={`flex items-center gap-2.5 sm:gap-3 min-w-0 shrink rounded-lg px-2.5 py-1.5 transition-opacity hover:opacity-90 ${
               isVersionB ? 'bg-[hsl(var(--banner-blue))]' : 'bg-primary'
             }`}
           >
             <img
               src="/assets/logos/logo-horizontal.png"
               alt="The Florida Hamlets HOA"
-              className="h-10 sm:h-12 w-auto object-contain"
+              className="h-8 sm:h-11 w-auto object-contain shrink-0"
             />
-            <div className="flex flex-col leading-tight text-white">
-              <span className="font-heading text-base sm:text-lg font-bold tracking-wide">
+            <div className="flex flex-col leading-tight text-white min-w-0">
+              <span className="font-heading text-sm sm:text-lg font-bold tracking-wide truncate">
                 The Florida Hamlets
               </span>
-              <span className="text-[10px] tracking-[0.18em] uppercase text-white/80">
+              <span className="text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.18em] uppercase text-white/80 truncate">
                 Homeowners Association
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation (xl+ to prevent horizontal overflow on 1024px tablets/laptops) */}
           <nav
             aria-label="Main navigation"
-            className={`hidden lg:flex items-center ${
-              isVersionB ? 'gap-5  ml-6' : 'gap-1.5'
+            className={`hidden xl:flex items-center shrink-0 ${
+              isVersionB ? 'gap-5 ml-4' : 'gap-1'
             }`}
           >
             {PUBLIC_NAV.map((item) => (
@@ -66,12 +66,12 @@ export function SiteHeader() {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   isVersionB
-                    ? `text-sm font-semibold tracking-wide transition-colors ${
+                    ? `text-sm font-semibold tracking-wide whitespace-nowrap transition-colors ${
                         isActive
                           ? 'text-accent underline underline-offset-8 decoration-2'
                           : 'text-primary/80 hover:text-primary'
                       }`
-                    : `px-3.5 py-1.5 rounded-full text-sm font-semibold transition-colors ${
+                    : `px-3 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
                         isActive
                           ? 'bg-primary text-white shadow-sm'
                           : 'text-primary/80 hover:text-primary hover:bg-card/80'
@@ -84,7 +84,7 @@ export function SiteHeader() {
           </nav>
 
           {/* Desktop Auth / Portal CTA */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <div className="hidden xl:flex items-center gap-2 shrink-0">
             {authRole === 'visitor' ? (
               <Link
                 to="/login"
@@ -128,7 +128,7 @@ export function SiteHeader() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2 rounded-lg text-primary hover:bg-muted transition-colors"
+            className="xl:hidden p-2 rounded-lg text-primary hover:bg-muted transition-colors shrink-0"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -137,7 +137,7 @@ export function SiteHeader() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t px-4 py-4 space-y-2 bg-card border-border text-primary">
+        <div className="xl:hidden border-t px-4 py-4 space-y-2 bg-card border-border text-primary">
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {PUBLIC_NAV.map((item) => (
               <NavLink

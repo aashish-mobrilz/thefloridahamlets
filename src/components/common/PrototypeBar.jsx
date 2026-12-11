@@ -50,45 +50,47 @@ export function PrototypeBar() {
          
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto min-w-0">
           {/* Version A / B Switcher */}
-          <div className="flex items-center gap-1.5 bg-slate-800 p-0.5 rounded-lg border border-slate-700">
-            <Layers className="w-3.5 h-3.5 text-slate-400 ml-1.5" aria-hidden="true" />
+          <div className="flex items-center gap-1 bg-slate-800 p-0.5 rounded-lg border border-slate-700 max-w-full">
+            <Layers className="w-3.5 h-3.5 text-slate-400 ml-1.5 shrink-0 hidden sm:block" aria-hidden="true" />
             <button
               type="button"
               onClick={() => setDesignVersion('A')}
-              className={`px-2.5 py-1 rounded-md font-semibold transition-colors ${
+              className={`px-2 sm:px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors ${
                 designVersion === 'A'
                   ? 'bg-accent text-white'
                   : 'text-slate-300 hover:text-white'
               }`}
               aria-pressed={designVersion === 'A'}
             >
-              Version A: Warm Editorial
+              <span className="sm:hidden">Version A</span>
+              <span className="hidden sm:inline">Version A</span>
             </button>
             <button
               type="button"
               onClick={() => setDesignVersion('B')}
-              className={`px-2.5 py-1 rounded-md font-semibold transition-colors ${
+              className={`px-2 sm:px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors ${
                 designVersion === 'B'
                   ? 'bg-accent text-white'
                   : 'text-slate-300 hover:text-white'
               }`}
               aria-pressed={designVersion === 'B'}
             >
-              Version B: Structured Portal
+              <span className="sm:hidden">Version B</span>
+              <span className="hidden sm:inline">Version B</span>
             </button>
           </div>
 
           {/* Demo Role / Scenario Selector */}
-          <label className="flex items-center gap-1.5">
-            <UserCheck className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+          <label className="flex items-center gap-1.5 min-w-0 max-w-full flex-1 sm:flex-initial">
+            <UserCheck className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
             <span className="sr-only">Preview Demo Role</span>
             <select
               value={selectValue}
               onChange={handleRoleChange}
               aria-label="Preview Demo Role"
-              className="bg-slate-800 text-slate-100 border border-slate-600 rounded-md px-2.5 py-1 text-xs font-medium focus:border-accent"
+              className="bg-slate-800 text-slate-100 border border-slate-600 rounded-md px-2.5 py-1 text-xs font-medium focus:border-accent w-full sm:max-w-[270px] truncate"
             >
               <option value="visitor">Role: Public Visitor (Logged Out)</option>
               <optgroup label="Resident Portal Scenarios (Demo)">
