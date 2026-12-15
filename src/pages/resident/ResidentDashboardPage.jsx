@@ -135,7 +135,7 @@ export function ResidentDashboardPage() {
           </p>
           <p className="text-xs font-semibold text-accent">
             {openFines.length > 0
-              ? `${openFines.length} open item(s) — pay now →`
+              ? `${openFines.length} open item(s) - pay now →`
               : 'All clear'}
           </p>
         </Link>
@@ -201,7 +201,7 @@ export function ResidentDashboardPage() {
                       {item.entryType}
                     </span>
                     <span>{formatShortDate(item.date)}</span>
-                    {item.notes && <span className="text-muted-foreground">— {item.notes}</span>}
+                    {item.notes && <span className="text-muted-foreground">({item.notes})</span>}
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -230,7 +230,7 @@ export function ResidentDashboardPage() {
             Icon: FileCheck2,
           },
           {
-            to: '/finances',
+            to: '/portal/finances',
             title: 'Finances',
             desc: 'Budgets, P&L, Balance Sheets',
             Icon: FolderLock,

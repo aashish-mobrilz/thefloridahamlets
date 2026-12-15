@@ -89,7 +89,7 @@ export function InviteSetupPage() {
                 <h2 className="text-lg font-bold">Set Your Resident Portal Password</h2>
               </div>
               <p className="text-xs text-muted-foreground">
-                Invited Lot: <strong>Lot 01 — 2501 Hamlets Lane (Demo)</strong>
+                Invited Lot: <strong>Lot 01 - 2501 Hamlets Lane (Demo)</strong>
               </p>
 
               {error && (

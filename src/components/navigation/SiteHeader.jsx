@@ -7,6 +7,8 @@ const PUBLIC_NAV = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/news', label: 'News' },
+  { to: '/grapevine', label: 'Grapevine' },
+  { to: '/buzz', label: 'Hamlets Buzz' },
   { to: '/resources', label: 'Resources' },
   { to: '/finances', label: 'Finances' },
   { to: '/dues', label: 'Pay Dues' },
@@ -15,10 +17,10 @@ const PUBLIC_NAV = [
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { designVersion, authRole, signOut } = usePrototype();
+  const { isSectionVersionB, authRole, signOut } = usePrototype();
   const navigate = useNavigate();
 
-  const isVersionB = designVersion === 'B';
+  const isVersionB = isSectionVersionB('chrome');
 
   const handleSignOut = () => {
     signOut();
@@ -56,7 +58,7 @@ export function SiteHeader() {
           <nav
             aria-label="Main navigation"
             className={`hidden xl:flex items-center shrink-0 ${
-              isVersionB ? 'gap-5 ml-4' : 'gap-1'
+              isVersionB ? 'gap-3.5 ml-3' : 'gap-0.5'
             }`}
           >
             {PUBLIC_NAV.map((item) => (
@@ -71,7 +73,7 @@ export function SiteHeader() {
                           ? 'text-accent underline underline-offset-8 decoration-2'
                           : 'text-primary/80 hover:text-primary'
                       }`
-                    : `px-3 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
+                    : `px-2.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
                         isActive
                           ? 'bg-primary text-white shadow-sm'
                           : 'text-primary/80 hover:text-primary hover:bg-card/80'

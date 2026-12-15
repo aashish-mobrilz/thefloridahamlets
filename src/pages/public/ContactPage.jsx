@@ -38,6 +38,7 @@ export function ContactPage() {
   return (
     <div>
       <PageHeader
+        section="contact"
         eyebrow="Get in Touch"
         title="Contact the HOA Board"
         description="Send an inquiry to The Florida Hamlets Board of Directors. Form submission is simulated in this frontend prototype."

@@ -37,7 +37,7 @@ export function AdminResidentsPage() {
       email: newRes.email.trim(),
       phone: newRes.phone.trim() || '(407) 555-0199',
       lotId: newRes.lotId,
-      lotLabel: lot ? `${lot.lotNumber} — ${lot.address}` : newRes.lotId,
+      lotLabel: lot ? `${lot.lotNumber} - ${lot.address}` : newRes.lotId,
       status: newRes.status,
       invitationStatus: 'Pending Invite',
       role: 'resident',
@@ -143,7 +143,7 @@ export function AdminResidentsPage() {
             >
               {homes.map((h) => (
                 <option key={h.id} value={h.id}>
-                  {h.lotNumber} — {h.address}
+                  {h.lotNumber} - {h.address}
                 </option>
               ))}
             </select>

@@ -8,6 +8,7 @@ export function DuesPage() {
   return (
     <div>
       <PageHeader
+        section="dues"
         eyebrow="HOA Assessments"
         title="Pay HOA Dues & Fines"
         description="Choose from Square payment options, Zelle, or check/money order drop-box. No real payments are processed in this prototype."

@@ -55,7 +55,7 @@ export function AdminLedgerPage() {
       <div>
         <h2 className="text-2xl font-bold text-primary">Ledger Administration</h2>
         <p className="text-sm text-muted-foreground">
-          Payments are manually verified and entered by the Board — Square does not
+          Payments are manually verified and entered by the Board; Square does not
           automatically update resident ledgers.
         </p>
       </div>
@@ -86,7 +86,7 @@ export function AdminLedgerPage() {
           >
             {residents.map((r) => (
               <option key={r.id} value={r.id}>
-                {r.name} — {r.lotLabel}
+                {r.name} ({r.lotLabel})
               </option>
             ))}
           </select>
@@ -136,7 +136,7 @@ export function AdminLedgerPage() {
                   amount: '25.00',
                   paymentMethod: 'N/A',
                   status: 'Unpaid',
-                  description: 'Late Fee — By-Laws Section 6 (Demo)',
+                  description: 'Late Fee - By-Laws Section 6 (Demo)',
                   notes: 'Begins on 15th of due quarter.',
                 }))
               }
@@ -154,7 +154,7 @@ export function AdminLedgerPage() {
                   amount: '-310.55',
                   paymentMethod: 'Square',
                   status: 'Paid',
-                  description: 'Q1 Dues Payment — Verified by Board',
+                  description: 'Q1 Dues Payment - Verified by Board',
                   notes: 'Manually verified by Board.',
                 }))
               }
@@ -179,7 +179,7 @@ export function AdminLedgerPage() {
             <input
               type="text"
               required
-              placeholder="e.g. Q1 Dues Payment — Verified by Board"
+              placeholder="e.g. Q1 Dues Payment - Verified by Board"
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"

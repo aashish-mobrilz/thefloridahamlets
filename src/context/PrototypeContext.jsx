@@ -9,8 +9,20 @@ import { DUES_OPTIONS } from '../data/payment-options';
 
 const PrototypeContext = createContext(null);
 
+// Client-selected Version C layout mix from 2026-12-15 feedback
+const VERSION_C_SECTIONS = {
+  home: 'B',
+  news: 'B',
+  resources: 'A',
+  finances: 'B',
+  dues: 'A',
+  contact: 'B',
+  about: 'B',
+  chrome: 'B',
+};
+
 export function PrototypeProvider({ children }) {
-  const [designVersion, setDesignVersion] = useState('A'); // 'A' | 'B'
+  const [designVersion, setDesignVersion] = useState('C'); // 'A' | 'B' | 'C'
   const [authRole, setAuthRole] = useState('visitor'); // 'visitor' | 'resident' | 'admin'
   const [activeResidentId, setActiveResidentId] = useState('res-01');
 
@@ -46,9 +58,16 @@ export function PrototypeProvider({ children }) {
     setAuthRole('visitor');
   };
 
+  const isSectionVersionB = (section) => {
+    if (designVersion === 'A') return false;
+    if (designVersion === 'B') return true;
+    return (VERSION_C_SECTIONS[section] || 'B') === 'B';
+  };
+
   const value = {
     designVersion,
     setDesignVersion,
+    isSectionVersionB,
     authRole,
     setAuthRole,
     activeResidentId,

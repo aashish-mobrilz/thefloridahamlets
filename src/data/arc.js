@@ -6,7 +6,7 @@ export const INITIAL_ARC_REQUESTS = [
     id: 'arc-01',
     residentId: 'res-01',
     lotId: 'lot-01',
-    title: 'Exterior Repaint — Neutral Coastal Palette (Demo)',
+    title: 'Exterior Repaint - Neutral Coastal Palette (Demo)',
     submissionDate: '2026-11-12',
     approvalDate: '2026-11-24',
     status: 'Approved',

@@ -6,6 +6,8 @@ import { NewsPage } from '../pages/public/NewsPage';
 import { ResourcesPage } from '../pages/public/ResourcesPage';
 import { DuesPage } from '../pages/public/DuesPage';
 import { ContactPage } from '../pages/public/ContactPage';
+import { GrapevinePage } from '../pages/public/GrapevinePage';
+import { BuzzPage } from '../pages/public/BuzzPage';
 import { LoginPage } from '../pages/auth/LoginPage';
 import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage';
 import { InviteSetupPage } from '../pages/auth/InviteSetupPage';
@@ -16,6 +18,7 @@ import { ResidentDashboardPage } from '../pages/resident/ResidentDashboardPage';
 import { ResidentLedgerPage } from '../pages/resident/ResidentLedgerPage';
 import { ResidentArcPage } from '../pages/resident/ResidentArcPage';
 import { ResidentPayPage } from '../pages/resident/ResidentPayPage';
+import { ResidentFinancesPage } from '../pages/resident/ResidentFinancesPage';
 import { AdminDemoLayout } from '../pages/admin-demo/AdminDemoLayout';
 import { AdminOverviewPage } from '../pages/admin-demo/AdminOverviewPage';
 import { AdminHomesPage } from '../pages/admin-demo/AdminHomesPage';
@@ -38,6 +41,8 @@ export function AppRoutes() {
         <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/dues" element={<DuesPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/grapevine" element={<GrapevinePage />} />
+        <Route path="/buzz" element={<BuzzPage />} />
 
         {/* Auth & Access Routes */}
         <Route path="/login" element={<LoginPage />} />
@@ -55,6 +60,7 @@ export function AppRoutes() {
           <Route path="ledger" element={<ResidentLedgerPage />} />
           <Route path="arc" element={<ResidentArcPage />} />
           <Route path="pay" element={<ResidentPayPage />} />
+          <Route path="finances" element={<ResidentFinancesPage />} />
         </Route>
 
         {/* Board / Admin Demo */}

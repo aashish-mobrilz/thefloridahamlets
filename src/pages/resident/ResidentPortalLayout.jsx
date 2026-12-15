@@ -16,7 +16,7 @@ const PORTAL_NAV = [
   { to: '/portal/ledger', label: 'My Ledger', Icon: ReceiptText },
   { to: '/portal/arc', label: 'ARC Forms', Icon: FileCheck2 },
   { to: '/portal/pay', label: 'Pay Dues & Fines', Icon: CreditCard },
-  { to: '/finances', label: 'Financial Documents', Icon: FolderLock },
+  { to: '/portal/finances', label: 'Financial Documents', Icon: FolderLock },
 ];
 
 export function ResidentPortalLayout() {

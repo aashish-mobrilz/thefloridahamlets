@@ -82,7 +82,7 @@ export const INITIAL_FINANCIAL_DOCUMENTS = [
     period: 'FY 2027',
     published: true,
     fileName: '2027-Annual-Budget-Placeholder.pdf',
-    notes: 'Illustrative placeholder — actual Board PDF to be uploaded in WordPress.',
+    notes: 'Illustrative placeholder: actual Board PDF to be uploaded in WordPress.',
   },
   {
     id: 'fin-pl-2026-q4',
@@ -91,7 +91,7 @@ export const INITIAL_FINANCIAL_DOCUMENTS = [
     period: 'Oct – Dec 2026',
     published: true,
     fileName: '2026-Q4-Profit-Loss-Placeholder.pdf',
-    notes: 'Illustrative placeholder — actual Board PDF to be uploaded in WordPress.',
+    notes: 'Illustrative placeholder: actual Board PDF to be uploaded in WordPress.',
   },
   {
     id: 'fin-bs-2026',
@@ -100,7 +100,7 @@ export const INITIAL_FINANCIAL_DOCUMENTS = [
     period: 'As of Dec 31, 2026',
     published: true,
     fileName: '2026-Balance-Sheet-Placeholder.pdf',
-    notes: 'Illustrative placeholder — actual Board PDF to be uploaded in WordPress.',
+    notes: 'Illustrative placeholder: actual Board PDF to be uploaded in WordPress.',
   },
   {
     id: 'fin-reserves-2027',
@@ -109,7 +109,7 @@ export const INITIAL_FINANCIAL_DOCUMENTS = [
     period: 'FY 2027',
     published: true,
     fileName: '2027-Reserves-Summary-Placeholder.pdf',
-    notes: 'Illustrative placeholder — actual Board PDF to be uploaded in WordPress.',
+    notes: 'Illustrative placeholder: actual Board PDF to be uploaded in WordPress.',
   },
 ];
 

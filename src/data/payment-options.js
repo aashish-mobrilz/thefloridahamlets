@@ -42,7 +42,7 @@ export const DUES_OPTIONS = [
   },
   {
     id: 'quarterly-onetime',
-    label: 'Quarterly — One-Time',
+    label: 'Quarterly - One-Time',
     cycle: 'Quarterly',
     amount: 310.55,
     amountDisplay: '$310.55',
@@ -52,7 +52,7 @@ export const DUES_OPTIONS = [
   },
   {
     id: 'quarterly-recurring',
-    label: 'Quarterly — Recurring',
+    label: 'Quarterly - Recurring',
     cycle: 'Quarterly',
     amount: 310.55,
     amountDisplay: '$310.55',
@@ -77,7 +77,7 @@ export const DUES_OPTIONS = [
     amount: 1241.26,
     amountDisplay: '$1,241.26',
     scheduleNote:
-      'Covers full year. (Preserved per SOW; live placeholder site displayed $1,241.40 — flagged for Board confirmation.)',
+      'Covers full year. (Preserved per SOW; live placeholder site displayed $1,241.40, flagged for Board confirmation.)',
     squareUrl: null,
     status: 'pending-link',
   },
@@ -150,6 +150,6 @@ export const HOME_FAQ = [
     id: 'resident-portal-access',
     question: 'How do I get access to the Resident Portal and Private Financial Postings?',
     answer:
-      'Resident Portal access is invite-only—there is no public registration. Contact the Board at hoa@thefloridahamlets.com to request an invitation for your lot.',
+      'Resident Portal access is invite-only; there is no public registration. Contact the Board at hoa@thefloridahamlets.com to request an invitation for your lot.',
   },
 ];

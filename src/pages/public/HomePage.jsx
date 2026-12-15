@@ -16,8 +16,8 @@ import { COMMUNITY_INFO, HOME_FAQ } from '../../data/payment-options';
 import { FaqAccordion } from '../../components/common/FaqAccordion';
 
 export function HomePage() {
-  const { designVersion, announcements, authRole } = usePrototype();
-  const isVersionB = designVersion === 'B';
+  const { isSectionVersionB, announcements, authRole } = usePrototype();
+  const isVersionB = isSectionVersionB('home');
   const latestAnnouncements = announcements.slice(0, 3);
 
   if (isVersionB) {
@@ -44,7 +44,7 @@ export function HomePage() {
                 </h1>
                 <p className="text-sm sm:text-base text-white/85 leading-relaxed">
                   A private single-family neighborhood bordered by protected conservation
-                  wetland—designed for straightforward resident services, transparent
+                  wetland, designed for straightforward resident services, transparent
                   documents, and online HOA dues.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
@@ -184,7 +184,7 @@ export function HomePage() {
                   Community Disclosure
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-primary mt-1">
-                  No Shared Amenities — Protected Conservation Surroundings
+                  No Shared Amenities - Protected Conservation Surroundings
                 </h2>
               </div>
 
@@ -344,7 +344,7 @@ export function HomePage() {
               Quiet Florida Living, Preserved by Neighbors.
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Welcome to <strong className="text-primary">{COMMUNITY_INFO.name}</strong> — a
+              Welcome to <strong className="text-primary">{COMMUNITY_INFO.name}</strong>, a
               private, established community surrounded by protected conservation wetland.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">

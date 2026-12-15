@@ -7,11 +7,11 @@ import { usePrototype } from '../../context/PrototypeContext';
 const CATEGORIES = ['All', 'Governing Documents', 'Forms & Applications'];
 
 export function ResourcesPage() {
-  const { resources, setPdfPreview, designVersion } = usePrototype();
+  const { resources, setPdfPreview, isSectionVersionB } = usePrototype();
   const [activeCategory, setActiveCategory] = useState('All');
   const [search, setSearch] = useState('');
 
-  const isVersionB = designVersion === 'B';
+  const isVersionB = isSectionVersionB('resources');
 
   const matchesSearch = (doc) => {
     if (!search.trim()) return true;
@@ -43,6 +43,7 @@ export function ResourcesPage() {
   return (
     <div>
       <PageHeader
+        section="resources"
         eyebrow="Documents & Forms"
         title="Community Resources"
         description="Access official governing documents and resident application forms. PDF files pending client supply are marked as prototype placeholders."

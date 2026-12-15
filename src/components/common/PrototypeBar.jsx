@@ -51,35 +51,24 @@ export function PrototypeBar() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto min-w-0">
-          {/* Version A / B Switcher */}
+          {/* Version A / B / C Switcher */}
           <div className="flex items-center gap-1 bg-slate-800 p-0.5 rounded-lg border border-slate-700 max-w-full">
             <Layers className="w-3.5 h-3.5 text-slate-400 ml-1.5 shrink-0 hidden sm:block" aria-hidden="true" />
-            <button
-              type="button"
-              onClick={() => setDesignVersion('A')}
-              className={`px-2 sm:px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors ${
-                designVersion === 'A'
-                  ? 'bg-accent text-white'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-              aria-pressed={designVersion === 'A'}
-            >
-              <span className="sm:hidden">Version A</span>
-              <span className="hidden sm:inline">Version A</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setDesignVersion('B')}
-              className={`px-2 sm:px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors ${
-                designVersion === 'B'
-                  ? 'bg-accent text-white'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-              aria-pressed={designVersion === 'B'}
-            >
-              <span className="sm:hidden">Version B</span>
-              <span className="hidden sm:inline">Version B</span>
-            </button>
+            {['A', 'B', 'C'].map((ver) => (
+              <button
+                key={ver}
+                type="button"
+                onClick={() => setDesignVersion(ver)}
+                className={`px-2 sm:px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors ${
+                  designVersion === ver
+                    ? 'bg-accent text-white'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+                aria-pressed={designVersion === ver}
+              >
+                {ver === 'C' ? 'Version C' : `Version ${ver}`}
+              </button>
+            ))}
           </div>
 
           {/* Demo Role / Scenario Selector */}
@@ -96,7 +85,7 @@ export function PrototypeBar() {
               <optgroup label="Resident Portal Scenarios (Demo)">
                 {residents.map((r) => (
                   <option key={r.id} value={r.id}>
-                    Resident: {r.name} — {r.scenarioLabel}
+                    Resident: {r.name} ({r.scenarioLabel})
                   </option>
                 ))}
               </optgroup>

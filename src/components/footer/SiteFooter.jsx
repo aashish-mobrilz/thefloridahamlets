@@ -4,8 +4,8 @@ import { usePrototype } from '../../context/PrototypeContext';
 import { COMMUNITY_INFO } from '../../data/payment-options';
 
 export function SiteFooter() {
-  const { designVersion } = usePrototype();
-  const isVersionB = designVersion === 'B';
+  const { isSectionVersionB } = usePrototype();
+  const isVersionB = isSectionVersionB('chrome');
 
   if (isVersionB) {
     // Version B: Dark Navy Architectural Split-Panel Footer
@@ -122,7 +122,7 @@ export function SiteFooter() {
         {/* Bottom Legal Bar */}
         <div className="bg-black/20 border-t border-white/15">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/75">
-            <p>© {new Date().getFullYear()} {COMMUNITY_INFO.name}. Prototype for Client Review.</p>
+            <p>© {new Date().getFullYear()} {COMMUNITY_INFO.name}.</p>
             <p className="font-semibold text-white">
               Designed and Developed by{' '}
               <a
@@ -131,7 +131,7 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
                 className="text-accent underline hover:text-white"
               >
-                MOBRILZ.com
+                Mobrilz
               </a>
             </p>
           </div>

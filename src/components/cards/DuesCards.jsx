@@ -3,9 +3,9 @@ import { ExternalLink, CreditCard, CheckCircle2, Info } from 'lucide-react';
 import { usePrototype } from '../../context/PrototypeContext';
 
 export function DuesCards() {
-  const { duesOptions, designVersion } = usePrototype();
+  const { duesOptions, isSectionVersionB } = usePrototype();
   const [selectedOption, setSelectedOption] = useState(null);
-  const isVersionB = designVersion === 'B';
+  const isVersionB = isSectionVersionB('dues');
 
   return (
     <div className="space-y-6">

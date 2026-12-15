@@ -12,6 +12,11 @@ dist/
 
 # Logs & OS files
 *.log
+daily_log.md
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+
+feedbacks
+Implementationplan.md

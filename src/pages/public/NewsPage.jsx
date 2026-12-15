@@ -13,7 +13,8 @@ import { usePrototype } from '../../context/PrototypeContext';
 
 export function NewsPage() {
   const { id } = useParams();
-  const { announcements, designVersion } = usePrototype();
+  const { announcements, isSectionVersionB } = usePrototype();
+  const isVersionB = isSectionVersionB('news');
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [search, setSearch] = useState('');
 
@@ -38,6 +39,7 @@ export function NewsPage() {
     return (
       <div>
         <PageHeader
+          section="news"
           eyebrow={selected.category}
           title={selected.title}
           description={`Published ${selected.dateDisplay}`}
@@ -100,6 +102,7 @@ export function NewsPage() {
   return (
     <div>
       <PageHeader
+        section="news"
         eyebrow="Community Updates"
         title="News & Board Announcements"
         description="Official notices, dues reminders, and community updates. Managed as editable posts in the future WordPress site."
@@ -159,7 +162,7 @@ export function NewsPage() {
               .
             </p>
           </div>
-        ) : designVersion === 'B' ? (
+        ) : isVersionB ? (
           /* Version B: Featured Alert Banner + 3-Column Visual Cards + Scannable Archive Table */
           <div className="space-y-8">
             {visibleAnnouncements[0] && (

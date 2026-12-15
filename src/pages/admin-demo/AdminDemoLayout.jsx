@@ -33,7 +33,7 @@ export function AdminDemoLayout() {
           <div>
             <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-accent">
               <Shield className="w-4 h-4" aria-hidden="true" />
-              <span>Admin Demo — Future WordPress Admin Concept</span>
+              <span>Admin Demo: Future WordPress Admin Concept</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-white mt-1">
               HOA Board Management Prototype

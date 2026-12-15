@@ -1,4 +1,4 @@
-// Board announcements — clearly labelled as illustrative sample content unless supplied by the Board.
+// Board announcements, clearly labelled as illustrative sample content unless supplied by the Board.
 
 export const INITIAL_ANNOUNCEMENTS = [
   {
@@ -43,7 +43,7 @@ export const INITIAL_ANNOUNCEMENTS = [
     excerpt:
       'Planning exterior painting, fencing, or driveway work? Download the ARC form from Resources before beginning any exterior project.',
     body: [
-      'Before starting exterior modifications—including repainting, roofing, fencing, or patio enclosures—please submit an Architectural Change Request (ARC) form for Board review.',
+      'Before starting exterior modifications (including repainting, roofing, fencing, or patio enclosures), please submit an Architectural Change Request (ARC) form for Board review.',
       'Approved residents can track their ARC request statuses and download decision letters inside the Resident Portal.',
       'Note: This is illustrative sample announcement copy for prototype review.',
     ],

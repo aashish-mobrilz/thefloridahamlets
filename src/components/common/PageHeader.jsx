@@ -3,8 +3,8 @@ import { ChevronRight } from 'lucide-react';
 import { usePrototype } from '../../context/PrototypeContext';
 
 export function PageHeader({ eyebrow, title, description, breadcrumbs = [], actions }) {
-  const { designVersion } = usePrototype();
-  const isVersionB = designVersion === 'B';
+  const { isSectionVersionB } = usePrototype();
+  const isVersionB = isSectionVersionB('chrome');
 
   return (
     <section

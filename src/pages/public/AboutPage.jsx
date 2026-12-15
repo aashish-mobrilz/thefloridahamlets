@@ -16,12 +16,13 @@ import { usePrototype } from '../../context/PrototypeContext';
 import { COMMUNITY_INFO } from '../../data/payment-options';
 
 export function AboutPage() {
-  const { designVersion } = usePrototype();
-  const isVersionB = designVersion === 'B';
+  const { isSectionVersionB } = usePrototype();
+  const isVersionB = isSectionVersionB('about');
 
   return (
     <div>
       <PageHeader
+        section="about"
         eyebrow="Community Profile"
         title="About The Florida Hamlets"
         description="A private 51-home single-family residential community established in 2001."
@@ -89,7 +90,7 @@ export function AboutPage() {
                 {COMMUNITY_INFO.established} as a private, manageable community of{' '}
                 {COMMUNITY_INFO.homeCount} single-family residences. Our Board focuses on
                 covenant stewardship, architectural review, and clear financial
-                communication—without the overhead of large resort-style facilities.
+                communication, without the overhead of large resort-style facilities.
               </p>
               <div className="grid grid-cols-2 gap-4 pt-1">
                 <div className="bg-muted/60 border border-border rounded-xl p-4 flex items-center gap-3">
@@ -118,7 +119,7 @@ export function AboutPage() {
                   Community Disclosure
                 </p>
                 <h2 className="text-2xl font-bold text-primary mt-1">
-                  No Shared Amenities — Protected Conservation Surroundings
+                  No Shared Amenities - Protected Conservation Surroundings
                 </h2>
               </div>
               <Link to="/resources" className="text-xs font-semibold text-accent hover:underline">
