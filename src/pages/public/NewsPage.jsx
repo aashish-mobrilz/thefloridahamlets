@@ -7,9 +7,39 @@ import {
   Megaphone,
   Search,
   Sparkles,
+  MessageSquare,
+  ThumbsUp,
+  Send,
 } from 'lucide-react';
 import { PageHeader } from '../../components/common/PageHeader';
 import { usePrototype } from '../../context/PrototypeContext';
+
+const INITIAL_COMMUNITY_POSTS = [
+  {
+    id: 'cp-1',
+    author: 'HOA Board',
+    lot: 'Community Notice',
+    topic: 'Dues Reminder',
+    text: 'Quarterly dues reminders are posted on the homepage Announcements. Questions about your individual balance can be checked anytime in the Resident Portal.',
+    time: 'Today',
+    likes: 4,
+    liked: false,
+    replies: [
+      { id: 'r-1', author: 'Maria R. (Lot 14)', text: 'Thanks! Just checked my ledger in the portal.' },
+    ],
+  },
+  {
+    id: 'cp-2',
+    author: 'David K.',
+    lot: 'Lot 27',
+    topic: 'Neighbor Tip',
+    text: 'Heads up: street sweeping is scheduled along the main loop Thursday morning, so remember to keep cars off the curb.',
+    time: '2 days ago',
+    likes: 7,
+    liked: false,
+    replies: [],
+  },
+];
 
 export function NewsPage() {
   const { id } = useParams();
@@ -17,6 +47,63 @@ export function NewsPage() {
   const isVersionB = isSectionVersionB('news');
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [search, setSearch] = useState('');
+  const [posts, setPosts] = useState(INITIAL_COMMUNITY_POSTS);
+  const [postAuthor, setPostAuthor] = useState('');
+  const [postTopic, setPostTopic] = useState('Question');
+  const [postText, setPostText] = useState('');
+  const [replyDrafts, setReplyDrafts] = useState({});
+  const [openReplyId, setOpenReplyId] = useState(null);
+
+  const handleAddPost = (e) => {
+    e.preventDefault();
+    if (!postText.trim()) return;
+    setPosts((prev) => [
+      {
+        id: `cp-${Date.now()}`,
+        author: postAuthor.trim() || 'Resident',
+        lot: 'The Florida Hamlets',
+        topic: postTopic,
+        text: postText.trim(),
+        time: 'Just now',
+        likes: 0,
+        liked: false,
+        replies: [],
+      },
+      ...prev,
+    ]);
+    setPostText('');
+  };
+
+  const toggleLike = (postId) => {
+    setPosts((prev) =>
+      prev.map((p) =>
+        p.id === postId
+          ? { ...p, liked: !p.liked, likes: p.liked ? p.likes - 1 : p.likes + 1 }
+          : p
+      )
+    );
+  };
+
+  const handleAddReply = (e, postId) => {
+    e.preventDefault();
+    const draft = (replyDrafts[postId] || '').trim();
+    if (!draft) return;
+    setPosts((prev) =>
+      prev.map((p) =>
+        p.id === postId
+          ? {
+              ...p,
+              replies: [
+                ...p.replies,
+                { id: `r-${Date.now()}`, author: 'Resident', text: draft },
+              ],
+            }
+          : p
+      )
+    );
+    setReplyDrafts((prev) => ({ ...prev, [postId]: '' }));
+    setOpenReplyId(null);
+  };
 
   const baseList = announcements;
   const categories = ['All', ...Array.from(new Set(baseList.map((a) => a.category)))];
@@ -103,11 +190,10 @@ export function NewsPage() {
     <div>
       <PageHeader
         section="news"
-        eyebrow="Community Updates"
-        title="News & Board Announcements"
-        description="Official notices, dues reminders, and community updates. Managed as editable posts in the future WordPress site."
+        eyebrow="Interactive Community Hub"
+        title="Community News & Interactive Board"
+        description="Share neighborhood updates, ask questions, reply to neighbors, and review HOA Board announcements."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'News' }]}
-        
       />
 
       <section className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -301,6 +387,141 @@ export function NewsPage() {
             </div>
           </div>
         )}
+      </section>
+
+      {/* Interactive Neighbor Discussion & Updates */}
+      <section className="pb-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="border-t border-border pt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <form
+            onSubmit={handleAddPost}
+            className="lg:col-span-5 bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm"
+          >
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+                Resident Interaction
+              </p>
+              <h2 className="text-xl font-bold text-primary">Post a Community Update or Question</h2>
+              <p className="text-xs text-muted-foreground mt-1">
+                Monthly group emails cover major news; use this space to check in with neighbors.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input
+                type="text"
+                value={postAuthor}
+                onChange={(e) => setPostAuthor(e.target.value)}
+                placeholder="Your Name / Lot (optional)"
+                aria-label="Your Name or Lot"
+                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-primary"
+              />
+              <select
+                value={postTopic}
+                onChange={(e) => setPostTopic(e.target.value)}
+                aria-label="Post topic"
+                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-primary"
+              >
+                <option value="Question">Question</option>
+                <option value="Neighbor Tip">Neighbor Tip</option>
+                <option value="Event Idea">Event Idea</option>
+                <option value="Board Feedback">Board Feedback</option>
+              </select>
+            </div>
+            <textarea
+              rows={3}
+              required
+              value={postText}
+              onChange={(e) => setPostText(e.target.value)}
+              placeholder="Share a quick note, question, or neighbor tip..."
+              aria-label="Community post message"
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-primary"
+            />
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-primary/90"
+            >
+              <Send className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Post to Community Board</span>
+            </button>
+          </form>
+
+          <div className="lg:col-span-7 space-y-4">
+            {posts.map((post) => (
+              <article
+                key={post.id}
+                className="bg-card border border-border rounded-2xl p-5 space-y-3 shadow-sm"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-primary">{post.author}</span>
+                    <span className="text-muted-foreground">• {post.lot}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-muted text-accent font-semibold">
+                      {post.topic}
+                    </span>
+                    <span className="text-muted-foreground">{post.time}</span>
+                  </div>
+                </div>
+                <p className="text-sm text-foreground/90 leading-relaxed">{post.text}</p>
+                <div className="flex items-center gap-4 pt-1 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => toggleLike(post.id)}
+                    className={`inline-flex items-center gap-1.5 font-semibold transition-colors ${
+                      post.liked ? 'text-accent' : 'text-muted-foreground hover:text-primary'
+                    }`}
+                  >
+                    <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Helpful ({post.likes})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOpenReplyId(openReplyId === post.id ? null : post.id)}
+                    className="inline-flex items-center gap-1.5 font-semibold text-muted-foreground hover:text-primary"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Reply ({post.replies.length})</span>
+                  </button>
+                </div>
+
+                {post.replies.length > 0 && (
+                  <div className="pl-4 border-l-2 border-border space-y-2 pt-1">
+                    {post.replies.map((rep) => (
+                      <div key={rep.id} className="text-xs text-foreground/85">
+                        <span className="font-semibold text-primary">{rep.author}: </span>
+                        <span>{rep.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {openReplyId === post.id && (
+                  <form
+                    onSubmit={(e) => handleAddReply(e, post.id)}
+                    className="flex gap-2 pt-1"
+                  >
+                    <input
+                      type="text"
+                      value={replyDrafts[post.id] || ''}
+                      onChange={(e) =>
+                        setReplyDrafts((prev) => ({ ...prev, [post.id]: e.target.value }))
+                      }
+                      placeholder="Write a reply..."
+                      aria-label="Reply text"
+                      className="flex-1 rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-primary"
+                    />
+                    <button
+                      type="submit"
+                      className="px-3 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accent/90"
+                    >
+                      Send
+                    </button>
+                  </form>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
     </div>
   );

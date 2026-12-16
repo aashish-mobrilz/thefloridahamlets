@@ -232,7 +232,7 @@ export function ResidentDashboardPage() {
           {
             to: '/portal/finances',
             title: 'Finances',
-            desc: 'Budgets, P&L, Balance Sheets',
+            desc: "Budget & Treasurer's Reports",
             Icon: FolderLock,
           },
           {
@@ -257,7 +257,7 @@ export function ResidentDashboardPage() {
       </div>
 
       {/* 5. Recent Ledger + ARC Summary + Board Notices */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 bg-card border border-border rounded-xl p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-primary">Recent Ledger Activity</h2>

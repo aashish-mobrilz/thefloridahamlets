@@ -99,7 +99,7 @@ export function FinancesPage() {
         section="finances"
         eyebrow="Protected HOA Records"
         title="Private Financial Postings"
-        description="Budgets, Profit & Loss Statements, Balance Sheets, and Reserve summaries are restricted to active, signed-in residents and Board administrators."
+        description="The Budget, Monthly Treasurer's Reports, and Quarterly Treasurer's Reports are restricted to active, signed-in residents and Board administrators."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Private Finances' }]}
         
       />
@@ -116,8 +116,8 @@ export function FinancesPage() {
                 : 'Resident Sign In Required'}
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Private HOA financial documents (Budgets, P&amp;L Statements, Balance Sheets,
-              and Reserves) are only visible to signed-in, active residents. In production,
+              Private HOA financial documents (the Budget, Monthly Treasurer&apos;s Reports,
+              and Quarterly Treasurer&apos;s Reports) are only visible to signed-in, active residents. In production,
               file protection is enforced server-side in WordPress.
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">

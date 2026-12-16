@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   Sparkles,
   RefreshCw,
@@ -12,8 +11,6 @@ import {
   Compass,
   Lightbulb,
   MapPin,
-  Send,
-  Paperclip,
   ChevronDown,
   ChevronUp,
   Search,
@@ -176,81 +173,29 @@ export function BuzzPage() {
   const [cRecipeSearch, setCRecipeSearch] = useState('');
   const [cRecipeGroup, setCRecipeGroup] = useState('All');
 
-  // Quick Grapevine form state
-  const [gvName, setGvName] = useState('');
-  const [gvNote, setGvNote] = useState('');
-  const [gvFile, setGvFile] = useState('');
-  const [gvSent, setGvSent] = useState(false);
+  // Interactive Resident Poll
+  const [pollVote, setPollVote] = useState(null);
+  const [pollCounts, setPollCounts] = useState({
+    recipes: 12,
+    events: 9,
+    wildlife: 14,
+    trivia: 7,
+  });
+
+  const handlePollVote = (option) => {
+    if (pollVote === option) return;
+    setPollCounts((prev) => ({
+      ...prev,
+      ...(pollVote ? { [pollVote]: prev[pollVote] - 1 } : {}),
+      [option]: prev[option] + 1,
+    }));
+    setPollVote(option);
+  };
+
+  const totalVotes = Object.values(pollCounts).reduce((sum, n) => sum + n, 0);
 
   const currentFact = WEIRD_FACTS[factIdx];
   const currentBb = BOING_BOING_STORIES[bbIdx];
-
-  const handleQuickGrapevine = (e) => {
-    e.preventDefault();
-    if (!gvNote.trim()) return;
-    setGvSent(true);
-    setGvNote('');
-    setGvFile('');
-  };
-
-  const renderQuickGrapevine = (compact = false) => (
-    <form
-      onSubmit={handleQuickGrapevine}
-      className={`bg-card border border-border rounded-2xl ${compact ? 'p-5' : 'p-6'} space-y-3 shadow-sm`}
-    >
-      <div>
-        <p className="text-[11px] uppercase tracking-wider font-semibold text-accent">
-          The Grapevine
-        </p>
-        <h3 className="text-lg font-bold text-primary">Share with the Community</h3>
-      </div>
-      <input
-        type="text"
-        value={gvName}
-        onChange={(e) => setGvName(e.target.value)}
-        placeholder="Your Name (e.g. Maria R., Lot 14)"
-        aria-label="Your Name"
-        className="w-full px-3 py-2 rounded-lg border border-border bg-background text-xs text-primary"
-      />
-      <textarea
-        rows={3}
-        value={gvNote}
-        onChange={(e) => {
-          setGvNote(e.target.value);
-          setGvSent(false);
-        }}
-        placeholder="Share a thought, tip, or recipe note..."
-        aria-label="Your thought or tip"
-        className="w-full px-3 py-2 rounded-lg border border-border bg-background text-xs text-primary"
-      />
-      <label className="flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-border bg-muted/40 text-xs text-muted-foreground cursor-pointer">
-        <Paperclip className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
-        <span className="truncate">{gvFile || 'Attach file (optional)'}</span>
-        <input
-          type="file"
-          className="sr-only"
-          onChange={(e) => setGvFile(e.target.files?.[0]?.name || '')}
-        />
-      </label>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="submit"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-primary/90"
-        >
-          <Send className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Post to Grapevine</span>
-        </button>
-        <Link to="/grapevine" className="text-xs font-semibold text-accent hover:underline">
-          All posts →
-        </Link>
-      </div>
-      {gvSent && (
-        <p className="text-xs font-semibold text-emerald-700">
-          Posted to The Grapevine preview!
-        </p>
-      )}
-    </form>
-  );
 
   return (
     <div>
@@ -446,8 +391,6 @@ export function BuzzPage() {
                 </div>
               </div>
             </div>
-
-            <div className="max-w-2xl mx-auto">{renderQuickGrapevine()}</div>
           </div>
         )}
 
@@ -653,7 +596,6 @@ export function BuzzPage() {
               </div>
 
               <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
-                {renderQuickGrapevine(true)}
                 <div className="bg-primary text-white rounded-2xl p-5 space-y-3">
                   <p className="text-xs font-bold uppercase tracking-wider text-accent">
                     Share The Hamlet Buzz
@@ -696,7 +638,7 @@ export function BuzzPage() {
                 { id: 'highlights', label: 'Daily Highlights & Boing Boing' },
                 { id: 'facts', label: 'Florida Facts & Odd News (12)' },
                 { id: 'recipes', label: `Community Recipes (${ALL_RECIPES.length})` },
-                { id: 'share', label: 'Explore & Share to Grapevine' },
+                { id: 'share', label: 'Resident Poll & Share' },
               ].map((t) => (
                 <button
                   key={t.id}
@@ -879,7 +821,55 @@ export function BuzzPage() {
 
             {cTab === 'share' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div className="lg:col-span-7">{renderQuickGrapevine()}</div>
+                <div className="lg:col-span-7 bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+                  <div>
+                    <p className="text-[11px] uppercase tracking-wider font-semibold text-accent">
+                      Resident Quick Poll
+                    </p>
+                    <h2 className="text-lg font-bold text-primary">
+                      What should we feature more in The Hamlet Buzz?
+                    </h2>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Tap an option to vote ({totalVotes} neighbor votes).
+                    </p>
+                  </div>
+                  <div className="space-y-2.5">
+                    {[
+                      { id: 'wildlife', label: 'Local Kissimmee Wildlife & Parks' },
+                      { id: 'recipes', label: 'Neighbor Recipes & Kitchen Tips' },
+                      { id: 'events', label: 'Local Weekend Events & Markets' },
+                      { id: 'trivia', label: 'Florida History & Fun Trivia' },
+                    ].map((opt) => {
+                      const count = pollCounts[opt.id];
+                      const pct = totalVotes ? Math.round((count / totalVotes) * 100) : 0;
+                      const selected = pollVote === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => handlePollVote(opt.id)}
+                          className={`w-full text-left rounded-xl border p-3 transition-colors ${
+                            selected
+                              ? 'border-accent bg-accent/10'
+                              : 'border-border bg-background hover:bg-muted/50'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between text-xs font-semibold text-primary mb-1.5">
+                            <span>{opt.label}</span>
+                            <span className="text-accent">{pct}%</span>
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-accent transition-all"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div className="lg:col-span-5 bg-primary text-white rounded-2xl p-6 space-y-4">
                   <h2 className="text-lg font-bold">Share The Hamlet Buzz</h2>
                   <p className="text-xs text-white/80">

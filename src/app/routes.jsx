@@ -6,7 +6,6 @@ import { NewsPage } from '../pages/public/NewsPage';
 import { ResourcesPage } from '../pages/public/ResourcesPage';
 import { DuesPage } from '../pages/public/DuesPage';
 import { ContactPage } from '../pages/public/ContactPage';
-import { GrapevinePage } from '../pages/public/GrapevinePage';
 import { BuzzPage } from '../pages/public/BuzzPage';
 import { LoginPage } from '../pages/auth/LoginPage';
 import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage';
@@ -41,7 +40,6 @@ export function AppRoutes() {
         <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/dues" element={<DuesPage />} />
         <Route path="/contact" element={<ContactPage />} />
-        <Route path="/grapevine" element={<GrapevinePage />} />
         <Route path="/buzz" element={<BuzzPage />} />
 
         {/* Auth & Access Routes */}

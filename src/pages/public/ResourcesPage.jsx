@@ -248,8 +248,8 @@ export function ResourcesPage() {
               <div>
                 <p className="font-bold text-primary">Looking for Private Financial Reports?</p>
                 <p className="text-muted-foreground mt-0.5">
-                  Budgets, Profit &amp; Loss Statements, Balance Sheets, and Reserves are
-                  available to signed-in residents.
+                  The Budget, Monthly Treasurer&apos;s Reports, and Quarterly Treasurer&apos;s Reports
+                  are available to signed-in residents.
                 </p>
               </div>
             </div>

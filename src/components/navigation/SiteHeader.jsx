@@ -7,7 +7,6 @@ const PUBLIC_NAV = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/news', label: 'News' },
-  { to: '/grapevine', label: 'Grapevine' },
   { to: '/buzz', label: 'Hamlets Buzz' },
   { to: '/resources', label: 'Resources' },
   { to: '/finances', label: 'Finances' },
@@ -58,7 +57,7 @@ export function SiteHeader() {
           <nav
             aria-label="Main navigation"
             className={`hidden xl:flex items-center shrink-0 ${
-              isVersionB ? 'gap-3.5 ml-3' : 'gap-0.5'
+              isVersionB ? 'gap-5 l-3' : 'gap-1'
             }`}
           >
             {PUBLIC_NAV.map((item) => (

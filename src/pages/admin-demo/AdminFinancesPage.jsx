@@ -43,7 +43,7 @@ export function AdminFinancesPage() {
       <div>
         <h2 className="text-2xl font-bold text-primary">Financial Document Administration</h2>
         <p className="text-sm text-muted-foreground">
-          Manage protected Budgets, Profit &amp; Loss Statements, Balance Sheets, and Reserves.
+          Manage protected Budget, Monthly Treasurer&apos;s Reports, and Quarterly Treasurer&apos;s Reports.
         </p>
       </div>
 
@@ -70,7 +70,7 @@ export function AdminFinancesPage() {
             <input
               type="text"
               required
-              placeholder="e.g. Q1 2027 Profit & Loss Statement"
+              placeholder="e.g. Q1 2027 Quarterly Treasurer's Report"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
               className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"

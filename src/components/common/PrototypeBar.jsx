@@ -1,39 +1,8 @@
-import { useNavigate } from 'react-router-dom';
-import { Layers, UserCheck, ShieldAlert } from 'lucide-react';
+import { Layers, ShieldAlert } from 'lucide-react';
 import { usePrototype } from '../../context/PrototypeContext';
 
 export function PrototypeBar() {
-  const {
-    designVersion,
-    setDesignVersion,
-    authRole,
-    activeResidentId,
-    residents,
-    signInAs,
-    signOut,
-  } = usePrototype();
-  const navigate = useNavigate();
-
-  const handleRoleChange = (e) => {
-    const val = e.target.value;
-    if (val === 'visitor') {
-      signOut();
-      navigate('/');
-    } else if (val === 'admin') {
-      signInAs('admin');
-      navigate('/admin-demo');
-    } else {
-      signInAs('resident', val);
-      navigate('/portal');
-    }
-  };
-
-  const selectValue =
-    authRole === 'visitor'
-      ? 'visitor'
-      : authRole === 'admin'
-      ? 'admin'
-      : activeResidentId;
+  const { designVersion, setDesignVersion } = usePrototype();
 
   return (
     <div
@@ -70,28 +39,6 @@ export function PrototypeBar() {
               </button>
             ))}
           </div>
-
-          {/* Demo Role / Scenario Selector */}
-          <label className="flex items-center gap-1.5 min-w-0 max-w-full flex-1 sm:flex-initial">
-            <UserCheck className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
-            <span className="sr-only">Preview Demo Role</span>
-            <select
-              value={selectValue}
-              onChange={handleRoleChange}
-              aria-label="Preview Demo Role"
-              className="bg-slate-800 text-slate-100 border border-slate-600 rounded-md px-2.5 py-1 text-xs font-medium focus:border-accent w-full sm:max-w-[270px] truncate"
-            >
-              <option value="visitor">Role: Public Visitor (Logged Out)</option>
-              <optgroup label="Resident Portal Scenarios (Demo)">
-                {residents.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    Resident: {r.name} ({r.scenarioLabel})
-                  </option>
-                ))}
-              </optgroup>
-              <option value="admin">Role: Board / Admin Demo</option>
-            </select>
-          </label>
         </div>
       </div>
     </div>

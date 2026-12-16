@@ -128,7 +128,7 @@ export function HomePage() {
                 num: '03',
                 to: '/finances',
                 title: 'Private Finances',
-                desc: 'Budgets, P&L, Balance Sheets & Reserves',
+                desc: "Budget, Monthly & Quarterly Treasurer's Reports",
                 Icon: ShieldCheck,
               },
               {
