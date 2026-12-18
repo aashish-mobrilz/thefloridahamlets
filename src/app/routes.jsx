@@ -16,6 +16,7 @@ import { ResidentPortalLayout } from '../pages/resident/ResidentPortalLayout';
 import { ResidentDashboardPage } from '../pages/resident/ResidentDashboardPage';
 import { ResidentLedgerPage } from '../pages/resident/ResidentLedgerPage';
 import { ResidentArcPage } from '../pages/resident/ResidentArcPage';
+import { ResidentEstoppelPage } from '../pages/resident/ResidentEstoppelPage';
 import { ResidentPayPage } from '../pages/resident/ResidentPayPage';
 import { ResidentFinancesPage } from '../pages/resident/ResidentFinancesPage';
 import { AdminDemoLayout } from '../pages/admin-demo/AdminDemoLayout';
@@ -24,6 +25,7 @@ import { AdminHomesPage } from '../pages/admin-demo/AdminHomesPage';
 import { AdminResidentsPage } from '../pages/admin-demo/AdminResidentsPage';
 import { AdminLedgerPage } from '../pages/admin-demo/AdminLedgerPage';
 import { AdminArcPage } from '../pages/admin-demo/AdminArcPage';
+import { AdminEstoppelPage } from '../pages/admin-demo/AdminEstoppelPage';
 import { AdminFinancesPage } from '../pages/admin-demo/AdminFinancesPage';
 import { AdminContentPage } from '../pages/admin-demo/AdminContentPage';
 import { AdminPaymentsPage } from '../pages/admin-demo/AdminPaymentsPage';
@@ -57,6 +59,7 @@ export function AppRoutes() {
           <Route index element={<ResidentDashboardPage />} />
           <Route path="ledger" element={<ResidentLedgerPage />} />
           <Route path="arc" element={<ResidentArcPage />} />
+          <Route path="estoppel" element={<ResidentEstoppelPage />} />
           <Route path="pay" element={<ResidentPayPage />} />
           <Route path="finances" element={<ResidentFinancesPage />} />
         </Route>
@@ -68,6 +71,7 @@ export function AppRoutes() {
           <Route path="residents" element={<AdminResidentsPage />} />
           <Route path="ledger" element={<AdminLedgerPage />} />
           <Route path="arc" element={<AdminArcPage />} />
+          <Route path="estoppel" element={<AdminEstoppelPage />} />
           <Route path="finances" element={<AdminFinancesPage />} />
           <Route path="content" element={<AdminContentPage />} />
           <Route path="payments" element={<AdminPaymentsPage />} />

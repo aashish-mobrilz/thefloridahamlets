@@ -3,6 +3,7 @@ import { INITIAL_HOMES } from '../data/homes';
 import { INITIAL_RESIDENTS, DEMO_ADMIN_USER } from '../data/residents';
 import { INITIAL_LEDGER_ENTRIES } from '../data/ledger';
 import { INITIAL_ARC_REQUESTS } from '../data/arc';
+import { INITIAL_ESTOPPEL_RECORDS } from '../data/estoppel';
 import { INITIAL_FINANCIAL_DOCUMENTS, INITIAL_RESOURCES } from '../data/documents';
 import { INITIAL_ANNOUNCEMENTS } from '../data/announcements';
 import { DUES_OPTIONS } from '../data/payment-options';
@@ -22,7 +23,7 @@ const VERSION_C_SECTIONS = {
 };
 
 export function PrototypeProvider({ children }) {
-  const [designVersion, setDesignVersion] = useState('C'); // 'A' | 'B' | 'C'
+  const designVersion = 'C';
   const [authRole, setAuthRole] = useState('visitor'); // 'visitor' | 'resident' | 'admin'
   const [activeResidentId, setActiveResidentId] = useState('res-01');
 
@@ -30,6 +31,7 @@ export function PrototypeProvider({ children }) {
   const [residents, setResidents] = useState(INITIAL_RESIDENTS);
   const [ledgerEntries, setLedgerEntries] = useState(INITIAL_LEDGER_ENTRIES);
   const [arcRequests, setArcRequests] = useState(INITIAL_ARC_REQUESTS);
+  const [estoppelRecords, setEstoppelRecords] = useState(INITIAL_ESTOPPEL_RECORDS);
   const [financialDocuments, setFinancialDocuments] = useState(INITIAL_FINANCIAL_DOCUMENTS);
   const [resources, setResources] = useState(INITIAL_RESOURCES);
   const [announcements, setAnnouncements] = useState(INITIAL_ANNOUNCEMENTS);
@@ -59,14 +61,11 @@ export function PrototypeProvider({ children }) {
   };
 
   const isSectionVersionB = (section) => {
-    if (designVersion === 'A') return false;
-    if (designVersion === 'B') return true;
     return (VERSION_C_SECTIONS[section] || 'B') === 'B';
   };
 
   const value = {
     designVersion,
-    setDesignVersion,
     isSectionVersionB,
     authRole,
     setAuthRole,
@@ -84,6 +83,8 @@ export function PrototypeProvider({ children }) {
     setLedgerEntries,
     arcRequests,
     setArcRequests,
+    estoppelRecords,
+    setEstoppelRecords,
     financialDocuments,
     setFinancialDocuments,
     resources,

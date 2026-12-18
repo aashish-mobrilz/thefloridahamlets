@@ -79,6 +79,7 @@ export function ResidentLedgerPage() {
             <option value="Dues">Dues</option>
             <option value="Fine">Fine</option>
             <option value="Late Fee">Late Fee</option>
+            <option value="Special Assessment">Special Assessment</option>
             <option value="Payment">Payment</option>
             <option value="Credit">Credit</option>
           </select>

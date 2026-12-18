@@ -18,6 +18,7 @@ const ADMIN_NAV = [
   { to: '/admin-demo/residents', label: 'Residents', Icon: Users },
   { to: '/admin-demo/ledger', label: 'Ledger', Icon: ReceiptText },
   { to: '/admin-demo/arc', label: 'ARC Forms', Icon: FileCheck2 },
+  { to: '/admin-demo/estoppel', label: 'Estoppel', Icon: FileText },
   { to: '/admin-demo/finances', label: 'Financial PDFs', Icon: FolderLock },
   { to: '/admin-demo/content', label: 'Resources & News', Icon: FileText },
   { to: '/admin-demo/payments', label: 'Payment Settings', Icon: CreditCard },

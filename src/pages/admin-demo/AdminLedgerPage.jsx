@@ -162,6 +162,24 @@ export function AdminLedgerPage() {
             >
               + Record Payment
             </button>
+            <button
+              type="button"
+              onClick={() =>
+                setForm((prev) => ({
+                  ...prev,
+                  entryType: 'Special Assessment',
+                  billingCycle: 'One-Time',
+                  amount: '150.00',
+                  paymentMethod: 'N/A',
+                  status: 'Unpaid',
+                  description: 'Special Assessment - Common Area Repair (Demo)',
+                  notes: 'Approved by Board.',
+                }))
+              }
+              className="px-2.5 py-1 rounded-lg border border-sky-200 bg-sky-50 text-sky-900 text-xs font-semibold hover:bg-sky-100"
+            >
+              + Add Special Assessment
+            </button>
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -195,6 +213,7 @@ export function AdminLedgerPage() {
               <option value="Dues">Dues</option>
               <option value="Fine">Fine</option>
               <option value="Late Fee">Late Fee</option>
+              <option value="Special Assessment">Special Assessment</option>
               <option value="Payment">Payment</option>
               <option value="Credit">Credit</option>
             </select>

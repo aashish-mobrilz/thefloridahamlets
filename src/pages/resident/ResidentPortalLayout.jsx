@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   ReceiptText,
   FileCheck2,
+  FileText,
   CreditCard,
   FolderLock,
   Home,
@@ -15,6 +16,7 @@ const PORTAL_NAV = [
   { to: '/portal', label: 'Dashboard', Icon: LayoutDashboard, end: true },
   { to: '/portal/ledger', label: 'My Ledger', Icon: ReceiptText },
   { to: '/portal/arc', label: 'ARC Forms', Icon: FileCheck2 },
+  { to: '/portal/estoppel', label: 'Estoppel', Icon: FileText },
   { to: '/portal/pay', label: 'Pay Dues & Fines', Icon: CreditCard },
   { to: '/portal/finances', label: 'Financial Documents', Icon: FolderLock },
 ];

@@ -24,6 +24,10 @@ const STATUS_STYLES = {
     classes: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     Icon: CheckCircle2,
   },
+  Issued: {
+    classes: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    Icon: CheckCircle2,
+  },
   Partial: {
     classes: 'bg-amber-50 text-amber-800 border-amber-200',
     Icon: Clock,
